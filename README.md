@@ -10,16 +10,11 @@ Send a photo to the web service and it returns the objects it found, as boxes wi
 
 ## Flow
 
-```mermaid
-flowchart LR
-    U[Image upload] --> V{Valid JPEG or PNG, within limits?}
-    V -- no --> E[Error response]
-    V -- yes --> P[Resize and pad]
-    P --> M["YOLOX-s on onnxruntime (fp32 or int8)"]
-    M --> N[Decode and NMS]
-    N --> J[JSON boxes]
-    N --> I[Annotated image]
-```
+![Architecture](docs/architecture.png)
+
+**[Watch the whiteboard explainer video](docs/explainer.mp4)** (narrated, under 2 minutes)
+
+Both are generated with Pillow by [`docs/make_diagrams.py`](docs/make_diagrams.py).
 
 ## Sample output
 
