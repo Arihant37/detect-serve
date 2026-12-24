@@ -21,6 +21,48 @@ flowchart LR
     N --> I[Annotated image]
 ```
 
+## Sample output
+
+![Zebras detected by the service](docs/sample_detection.jpg)
+
+Photo: [original on Flickr](http://farm6.staticflickr.com/5187/5699107573_2059b4c0e1_z.jpg), from COCO val2017, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/); boxes added by this service.
+
+`POST /detect` on the same photo (real response, first lines):
+
+```json
+{
+ "width": 640,
+ "height": 480,
+ "inference_ms": 102.0,
+ "detections": [
+  {
+   "label": "zebra",
+   "class_id": 22,
+   "score": 0.9245,
+   "box": [
+    14.0,
+    284.5,
+    199.2,
+    424.4
+   ]
+  },
+  {
+   "label": "zebra",
+   "class_id": 22,
+   "score": 0.9083,
+   "box": [
+    147.1,
+    268.7,
+    319.2,
+    420.2
+   ]
+  },
+  {
+   "label": "zebra",
+   "class_id": 22,
+...
+```
+
 ## Run it
 
 Windows PowerShell, Python 3.12:
