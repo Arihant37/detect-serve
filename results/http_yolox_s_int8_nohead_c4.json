@@ -1,0 +1,7 @@
+{
+  "concurrency": 4,
+  "requests": 100,
+  "p50_ms": 185.1,
+  "p95_ms": 294.9,
+  "images_per_s": 19.52
+}

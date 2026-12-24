@@ -1,0 +1,49 @@
+{
+  "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "logical_cpus": 22,
+  "onnxruntime": "1.32.0",
+  "threads": "default",
+  "images": 100,
+  "rounds": 3,
+  "variants": {
+    "fp32": {
+      "size_mb": 35.9,
+      "model_only": {
+        "p50_ms": 178.7,
+        "p95_ms": 288.0,
+        "images_per_s": 5.28
+      },
+      "with_pre_post": {
+        "p50_ms": 177.1,
+        "p95_ms": 271.2,
+        "images_per_s": 5.36
+      }
+    },
+    "int8_full": {
+      "size_mb": 9.3,
+      "model_only": {
+        "p50_ms": 93.3,
+        "p95_ms": 141.0,
+        "images_per_s": 10.54
+      },
+      "with_pre_post": {
+        "p50_ms": 102.5,
+        "p95_ms": 145.4,
+        "images_per_s": 9.45
+      }
+    },
+    "int8_nohead": {
+      "size_mb": 9.4,
+      "model_only": {
+        "p50_ms": 88.6,
+        "p95_ms": 150.3,
+        "images_per_s": 10.41
+      },
+      "with_pre_post": {
+        "p50_ms": 100.2,
+        "p95_ms": 155.5,
+        "images_per_s": 9.61
+      }
+    }
+  }
+}
