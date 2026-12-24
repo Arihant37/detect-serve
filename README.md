@@ -4,6 +4,23 @@ A FastAPI object detection service around the public **YOLOX-s** COCO model
 ([Megvii YOLOX](https://github.com/Megvii-BaseDetection/YOLOX), Apache-2.0), run with onnxruntime
 on CPU, with a measured fp32 vs int8 comparison. The model is pretrained; nothing was trained here.
 
+## In plain words
+
+Send a photo to the web service and it returns the objects it found, as boxes with names. The project also measures what happens when the model is compressed: how much faster it gets and how much accuracy it loses.
+
+## Flow
+
+```mermaid
+flowchart LR
+    U[Image upload] --> V{Valid JPEG or PNG, within limits?}
+    V -- no --> E[Error response]
+    V -- yes --> P[Resize and pad]
+    P --> M["YOLOX-s on onnxruntime (fp32 or int8)"]
+    M --> N[Decode and NMS]
+    N --> J[JSON boxes]
+    N --> I[Annotated image]
+```
+
 ## Run it
 
 Windows PowerShell, Python 3.12:
